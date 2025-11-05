@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Clima por Cidade</title>
+</head>
+<body>
+
+<h2>Consultar Clima</h2>
+
+<input type="text" id="cidade" placeholder="Digite a cidade">
+<button onclick="MostrarClima()">Mostrar</button>
+
+<p id="resultado"></p>
+
+<script>
+  var  APIKEY = "940a93ff650c366c4e007cd50cbef874"; 
+
+  function MostrarClima() {
+    const cidade = document.getElementById("cidade").value;
+    var url = 'https://api.openweathermap.org/data/2.5/weather?q='+cidade+'&appid='+APIKEY+'&units=metric&lang=pt_br';
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        if(data.cod === "404"){
+          document.getElementById("resultado").innerHTML = "Cidade não encontrada!";
+          return;
+        }
+
+        const temp = data.main.temp;
+        const condicao = data.weather[0].description;
+        const umidade = data.main.humidity;
+        const vento = (data.wind.speed * 3.6).toFixed(1); 
+
+        document.getElementById("resultado").innerHTML = `
+          <strong>${data.name}</strong><br>
+          Temperatura: ${temp}°C <br>
+          Condição: ${condicao} <br>
+          Umidade: ${umidade}% <br>
+          Vento: ${vento} km/h
+        `;
+      })
+      .catch(() =>
+        document.getElementById("resultado").innerHTML = "Erro ao Mostrar o clima."
+      );
+  }
+</script>
+
+</body>
+</html>
